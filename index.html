@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Apps shared with you</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cpolygon points='2,2 23,2 30,9 30,30 2,30' fill='%23050608' stroke='%237A7D82' stroke-width='1.6'/%3E%3Cpath d='M8 8.5L13.8 13L8 17.5' stroke='%23EAEAE6' stroke-width='2.6' stroke-linecap='square'/%3E%3Crect x='15.2' y='15.4' width='5.8' height='2.2' fill='%237A7D82'/%3E%3Crect x='6' y='23.2' width='20' height='2' fill='%23EAEAE6'/%3E%3Crect x='8.2' y='20.4' width='2.4' height='7.6' fill='%23EAEAE6'/%3E%3Crect x='21.4' y='20.4' width='2.4' height='7.6' fill='%23EAEAE6'/%3E%3C/svg%3E">
+<style>
+  /* Midnight, from the owner's AirPods app: pure black, grey surfaces, white and silver for emphasis. */
+  :root {
+    --bg: #000000;
+    --s1: #0B0B0B;
+    --s2: #141414;
+    --s3: #1C1C1C;
+    --s4: #262626;
+    --text: #F2F2F2;
+    --silver: #B4B4B4;
+    --quiet: #8F8F8F;
+    --outline: #333333;
+    --edge: rgba(255, 255, 255, 0.09);
+    --error: #FF6B6B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    padding: max(24px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+             max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+  main { max-width: 520px; margin: 0 auto; }
+  .eyebrow { color: var(--quiet); font-size: 14px; margin: 8px 0 4px; }
+  h1 {
+    font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.5px;
+    margin: 0 0 6px; overflow-wrap: anywhere;
+  }
+  .lead { color: var(--silver); margin: 0 0 22px; }
+  .card {
+    background: var(--s1); border: 1px solid var(--edge); border-radius: 18px;
+    padding: 18px; margin: 0 0 12px;
+  }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num {
+    flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--s3);
+    border: 1px solid var(--edge); color: var(--text); font-weight: 700;
+    display: grid; place-items: center; font-size: 15px;
+  }
+  .step h2 { font-size: 18px; margin: 2px 0 4px; font-weight: 700; }
+  .step p { margin: 0 0 14px; color: var(--silver); font-size: 15px; }
+  .step .body { flex: 1; min-width: 0; }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+    font: inherit; font-weight: 700; font-size: 16px; padding: 14px 16px; border-radius: 14px;
+    background: var(--text); color: #000; border: 1px solid var(--text);
+  }
+  .btn.second { background: var(--s2); color: var(--text); border: 1px solid var(--outline); }
+  .btn:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+  .btn + .btn { margin-top: 10px; }
+  .code {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; letter-spacing: 1px;
+    color: var(--text); background: var(--s2); border: 1px solid var(--edge); border-radius: 10px;
+    padding: 2px 8px; white-space: nowrap;
+  }
+  .note { color: var(--quiet); font-size: 14px; margin: 14px 2px 0; }
+  .note strong { color: var(--silver); font-weight: 600; }
+  .alert {
+    border: 1px solid var(--outline); background: var(--s2); border-radius: 14px;
+    padding: 12px 14px; margin: 0 0 14px; color: var(--silver); font-size: 15px;
+  }
+  .alert.bad { border-color: var(--error); color: var(--text); }
+  .hidden { display: none !important; }
+  footer {
+    margin: 40px auto 8px; text-align: center; color: #7A7D82;
+  }
+  .mark { display: inline-flex; align-items: center; gap: 10px; }
+  .word {
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; font-weight: 900;
+    font-size: 20px; letter-spacing: -0.4px; color: #EAEAE6;
+  }
+  .word span { color: #7A7D82; }
+  .status {
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px;
+    letter-spacing: 0.6px; margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Shared with you through Depot</p>
+  <h1 id="name">Apps shared with you</h1>
+  <p class="lead" id="lead">Get these apps on your Android phone, and their updates when they come out.</p>
+
+  <div class="alert bad hidden" id="broken">
+    This page needs the invite link you were sent. Ask for the link again, then open the whole
+    link on your Android phone.
+  </div>
+  <div class="alert hidden" id="notAndroid">
+    Depot is for Android phones and TVs. Open this link on your Android phone.
+  </div>
+  <div class="alert hidden" id="missing">
+    It looks like Depot isn't on this phone yet. Do step 1 first, then come back and tap
+    Open in Depot.
+  </div>
+
+  <div id="steps">
+    <section class="card step">
+      <div class="num" aria-hidden="true">1</div>
+      <div class="body">
+        <h2>Get Depot</h2>
+        <p>Depot is the small app that installs these apps and keeps them up to date. Skip this if you
+          already have it.</p>
+        <a class="btn second" id="get" href="#" rel="noreferrer">Get Depot</a>
+        <p class="note">Your phone will say the file came from outside Google Play and ask you to allow
+          installs from your browser. That's expected: tap Settings, allow it, then Install.</p>
+      </div>
+    </section>
+
+    <section class="card step">
+      <div class="num" aria-hidden="true">2</div>
+      <div class="body">
+        <h2>Open in Depot</h2>
+        <p>Depot shows the shelf's name and its code. Check the code with the person who sent you the
+          link, then tap Join.</p>
+        <a class="btn" id="open" href="#">Open in Depot</a>
+        <button class="btn second" id="copy" type="button">Copy invite link</button>
+        <p class="note">Shelf code <span class="code" id="code">…</span></p>
+        <p class="note">If Open in Depot does nothing, tap Copy invite link, open Depot, choose
+          <strong>Join a friend's shelf</strong> and paste it.</p>
+      </div>
+    </section>
+
+    <p class="note">Every list Depot gets from this shelf is signed, and every app is checked before your
+      phone installs it. Android still asks you before anything is installed or updated.</p>
+  </div>
+
+  <footer aria-label="Made by AppsbyAdam">
+    <div class="mark">
+      <svg width="30" height="30" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+        <polygon points="32,32 372,32 480,140 480,480 32,480" fill="#050608" stroke="#7A7D82" stroke-width="18"/>
+        <path d="M126 128L218 198L126 268" stroke="#EAEAE6" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter"/>
+        <rect x="240" y="240" width="90" height="30" fill="#7A7D82"/>
+        <rect x="92" y="368" width="328" height="26" fill="#EAEAE6"/>
+        <rect x="128" y="325" width="32" height="112" fill="#EAEAE6"/>
+        <rect x="352" y="325" width="32" height="112" fill="#EAEAE6"/>
+        <rect x="90" y="368" width="38" height="26" fill="#7A7D82"/>
+        <rect x="384" y="368" width="38" height="26" fill="#7A7D82"/>
+      </svg>
+      <span class="word">Apps<span>by</span>Adam</span>
+    </div>
+    <div class="status">[ ok ] depot</div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // The invite rides after the "#", so it never reaches the web server.
+  var raw = (location.hash || "").replace(/^#/, "");
+  var pairs = {};
+  raw.split("&").forEach(function (part) {
+    var at = part.indexOf("=");
+    if (at <= 0) return;
+    var key = part.slice(0, at);
+    try { pairs[key] = decodeURIComponent(part.slice(at + 1)); } catch (e) { /* left out */ }
+  });
+
+  var base = pairs.u || "";
+  var key = pairs.k || "";
+  var good = pairs.v === "1" && /^https:\/\/[^\/?#@\s]+\/([^?#@\s]*\/)?$/.test(base) &&
+             /^[A-Za-z0-9_-]{87}$/.test(key);
+
+  if (!/Android/i.test(navigator.userAgent)) $("notAndroid").classList.remove("hidden");
+  if (/(^|&)missing=1(&|$)/.test(raw)) $("missing").classList.remove("hidden");
+
+  if (!good) {
+    $("broken").classList.remove("hidden");
+    $("steps").classList.add("hidden");
+    return;
+  }
+
+  var name = (pairs.n || "").trim().slice(0, 40);
+  if (name) {
+    $("name").textContent = name;
+    document.title = name;
+  }
+
+  // Only the invite's own pairs go to Depot, in the order and spelling they arrived in.
+  var invite = raw.split("&").filter(function (part) { return /^[vnuk]=/.test(part); }).join("&");
+  var here = location.href.split("#")[0];
+  var fallback = here + "#" + invite + "&missing=1";
+
+  $("get").href = base + "Depot.apk";
+  $("open").href = "intent://join?" + invite +
+    "#Intent;scheme=depot;package=com.appsbyadam.depot;S.browser_fallback_url=" +
+    encodeURIComponent(fallback) + ";end";
+
+  $("copy").addEventListener("click", function () {
+    var link = here + "#" + invite;
+    var done = function () { $("copy").textContent = "Copied"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt("Copy this link", link); });
+    } else {
+      window.prompt("Copy this link", link);
+    }
+  });
+
+  // The shelf code: the first 16 hex characters of SHA-256 of the key, as Depot shows it.
+  try {
+    var b64 = key.replace(/-/g, "+").replace(/_/g, "/") + "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    crypto.subtle.digest("SHA-256", bytes).then(function (sum) {
+      var hex = Array.prototype.map.call(new Uint8Array(sum), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("").slice(0, 16);
+      $("code").textContent = hex.match(/.{4}/g).join(" ");
+    }, function () { $("code").parentNode.classList.add("hidden"); });
+  } catch (e) {
+    $("code").parentNode.classList.add("hidden");
+  }
+})();
+</script>
+</body>
+</html>
